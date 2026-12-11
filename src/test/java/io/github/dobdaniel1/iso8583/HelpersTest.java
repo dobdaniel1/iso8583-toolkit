@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 import java.util.Set;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -14,28 +15,33 @@ class HelpersTest {
 
     @ParameterizedTest
     @CsvSource({"0100,0110", "0200,0210", "0420,0430", "0800,0810"})
+    @DisplayName("Check that each request MTI maps to its response MTI")
     void responseMti(String request, String response) {
         assertEquals(response, Mti.response(request));
     }
 
     @Test
+    @DisplayName("Check that an MTI is described by version, class, function and origin")
     void describeMti() {
         assertEquals("ISO 8583:1987, Financial, Request, Acquirer", Mti.describe("0200"));
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"020", "02A0", "0900", "0260", "0209", "3200"})
+    @DisplayName("Check that malformed or invalid MTIs are rejected")
     void invalidMti(String mti) {
         assertThrows(IsoException.class, () -> Mti.validate(mti));
     }
 
     @Test
+    @DisplayName("Check that a response MTI has no response of its own and a null MTI is rejected")
     void responseOfResponseRejected() {
         assertThrows(IsoException.class, () -> Mti.response("0210"));
         assertThrows(IsoException.class, () -> Mti.validate(null));
     }
 
     @Test
+    @DisplayName("Check that a bitmap with primary and secondary fields round trips and field 129 is rejected")
     void bitmapRoundTrip() {
         Set<Integer> fields = Set.of(2, 3, 64, 65, 128);
         Bitmap.Result result = Bitmap.parse(Bitmap.build(fields), 0);
@@ -45,6 +51,7 @@ class HelpersTest {
     }
 
     @Test
+    @DisplayName("Check that PANs and track 2 are masked and other fields are left alone")
     void masking() {
         assertEquals("539983******7890", Masking.maskPan("5399831234567890"));
         assertEquals("****", Masking.maskPan("1234"));

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.HexFormat;
 import java.util.Random;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.RepetitionInfo;
 
@@ -16,6 +17,7 @@ class RandomRoundTripTest {
     private static final String[] MTIS = {"0100", "0110", "0200", "0210", "0420", "0430", "0800"};
 
     @RepeatedTest(200)
+    @DisplayName("Check that randomly generated messages pack and unpack without losing anything")
     void packThenUnpackIsLossless(RepetitionInfo info) {
         Random random = new Random(info.getCurrentRepetition());
         IsoMessage msg = new IsoMessage(MTIS[random.nextInt(MTIS.length)]);

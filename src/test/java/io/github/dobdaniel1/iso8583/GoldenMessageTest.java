@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.TreeMap;
 import java.util.stream.Stream;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -30,12 +31,14 @@ class GoldenMessageTest {
     }
 
     @Test
+    @DisplayName("Check that at least four golden message fixtures are present")
     void fixturesPresent() throws IOException {
         assertTrue(fixtures().size() >= 4);
     }
 
     @ParameterizedTest
     @MethodSource("fixtures")
+    @DisplayName("Check that each golden message (0200, 0210, 0420, 0800) packs to its recorded bytes and unpacks to its fields")
     void matchesGoldenBytes(Path path) throws IOException {
         Properties props = new Properties();
         try (Reader reader = Files.newBufferedReader(path)) {
